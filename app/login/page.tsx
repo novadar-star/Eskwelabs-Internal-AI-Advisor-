@@ -21,11 +21,11 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 interface LoginPageProps {
-  searchParams: { error?: string; callbackUrl?: string };
+  searchParams: Promise<{ error?: string; callbackUrl?: string }>;
 }
 
-export default function LoginPage({ searchParams }: LoginPageProps) {
-  const errorCode = searchParams?.error;
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const { error: errorCode } = await searchParams;
   const errorMessage = errorCode
     ? (ERROR_MESSAGES[errorCode] ?? ERROR_MESSAGES.Default)
     : null;

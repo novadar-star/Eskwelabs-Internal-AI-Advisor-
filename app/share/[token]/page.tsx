@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function SharedConversationPage({ params }: { params: { token: string } }) {
-  const { token } = params;
+export default async function SharedConversationPage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params;
   
   if (!token) {
     notFound();

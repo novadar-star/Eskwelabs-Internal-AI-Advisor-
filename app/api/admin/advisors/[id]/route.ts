@@ -16,13 +16,13 @@ export const dynamic = "force-dynamic";
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await auth();
   if (!session?.user) return NextResponse.json({ error: "Not authenticated." }, { status: 401 });
   if (session.user.role !== "admin") return NextResponse.json({ error: "Forbidden." }, { status: 403 });
 
-  const advisorId = params.id;
+  const { id: advisorId } = await params;
 
   let body: {
     name?: string;
@@ -103,13 +103,13 @@ export async function PATCH(
 
 export async function DELETE(
   _request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await auth();
   if (!session?.user) return NextResponse.json({ error: "Not authenticated." }, { status: 401 });
   if (session.user.role !== "admin") return NextResponse.json({ error: "Forbidden." }, { status: 403 });
 
-  const advisorId = params.id;
+  const { id: advisorId } = await params;
   const hardDelete = _request.nextUrl.searchParams.get("hard") === "true";
   const supabase = getSupabaseAdmin();
 

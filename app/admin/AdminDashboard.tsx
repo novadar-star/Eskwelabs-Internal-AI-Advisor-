@@ -14,6 +14,7 @@
  */
 
 import { useState, useRef, useEffect } from "react";
+import type { JSX } from "react";
 import type { UsageRow, ModelConfigRow, LimitRow, MonthlySpend, AdvisorRow } from "@/app/admin/types";
 import DarkModeToggle from "@/components/DarkModeToggle";
 

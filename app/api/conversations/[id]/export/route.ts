@@ -4,7 +4,7 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 
 export async function GET(
   _request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   // ── 1. Explicit 401 for unauthenticated requests ──────────────────────
   const session = await auth();
@@ -13,7 +13,7 @@ export async function GET(
   }
 
   const userId = session.user.id;
-  const conversationId = params.id;
+  const { id: conversationId } = await params;
 
   if (!conversationId) {
     return NextResponse.json(

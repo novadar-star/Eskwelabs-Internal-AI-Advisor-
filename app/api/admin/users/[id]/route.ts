@@ -14,9 +14,7 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 export const dynamic = "force-dynamic";
 
 interface RouteParams {
-  params: {
-    id: string;
-  };
+  params: Promise<{ id: string }>;
 }
 
 // ── PATCH — update a user's role or is_active status ────────────────────────
@@ -36,7 +34,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
     return NextResponse.json({ error: "Forbidden." }, { status: 403 });
   }
 
-  const userId = params.id;
+  const { id: userId } = await params;
   if (!userId) {
     return NextResponse.json({ error: "User ID is required." }, { status: 400 });
   }
@@ -111,7 +109,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     return NextResponse.json({ error: "Forbidden." }, { status: 403 });
   }
 
-  const userId = params.id;
+  const { id: userId } = await params;
   if (!userId) {
     return NextResponse.json({ error: "User ID is required." }, { status: 400 });
   }
