@@ -2,7 +2,7 @@
 
 An internal AI advisory platform for Eskwelabs EIF (Eskwelabs Innovation Fellows) students. Provides access to three specialized AI advisors — each powered by configurable LLM models — through a streaming chat interface with full cost controls, conversation persistence, and admin management.
 
-> Built with Next.js 14, Supabase, NextAuth v5, OpenRouter, and Google Docs.
+> Built with Next.js 15, Supabase, NextAuth v5, OpenRouter, and Google Docs.
 
 **Live URL:** [https://eskwelabs-internal-ai-advisor.vercel.app](https://eskwelabs-internal-ai-advisor.vercel.app)
 
@@ -81,7 +81,7 @@ An internal AI advisory platform for Eskwelabs EIF (Eskwelabs Innovation Fellows
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | Next.js 14 (App Router, Server Components) |
+| Framework | Next.js 15 (App Router, Server Components) |
 | Auth | NextAuth v5 (Google OAuth, JWT strategy) |
 | Database | Supabase (PostgreSQL + Row Level Security) |
 | AI Providers | OpenRouter → OpenAI, Google Gemini, Anthropic Claude |
@@ -97,7 +97,7 @@ An internal AI advisory platform for Eskwelabs EIF (Eskwelabs Innovation Fellows
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 18.18+
 - A Supabase project
 - A Google Cloud project with OAuth credentials
 - A Google service account with Docs API access

@@ -23,7 +23,7 @@ import { getSupabaseUserClient, getSupabaseAdmin } from "@/lib/supabase";
  */
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   // ── 1. Authentication Check ───────────────────────────────────────────
   const session = await auth();
@@ -32,7 +32,7 @@ export async function PATCH(
   }
 
   const userId = session.user.id;
-  const conversationId = params.id;
+  const { id: conversationId } = await params;
 
   if (!conversationId) {
     return NextResponse.json(
@@ -117,7 +117,7 @@ export async function PATCH(
  */
 export async function DELETE(
   _request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   // ── 1. Authentication Check ───────────────────────────────────────────
   const session = await auth();
@@ -126,7 +126,7 @@ export async function DELETE(
   }
 
   const userId = session.user.id;
-  const conversationId = params.id;
+  const { id: conversationId } = await params;
 
   if (!conversationId) {
     return NextResponse.json(

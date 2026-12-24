@@ -45,7 +45,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
             if (match) {
               const level = match[1].length;
               const text = match[2];
-              const HeadingTag = `h${level}` as keyof JSX.IntrinsicElements;
+              const HeadingTag = `h${level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
               let classes = "font-semibold text-ink my-2";
               if (level === 1) classes += " text-[16px] border-b pb-1 border-theme";

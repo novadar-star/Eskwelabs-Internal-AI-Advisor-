@@ -4,7 +4,7 @@ import { createOrRotateShareLink, revokeShareLink } from "@/lib/queries/share-qu
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -12,7 +12,7 @@ export async function POST(
   }
 
   const userId = session.user.id;
-  const conversationId = params.id;
+  const { id: conversationId } = await params;
 
   try {
     const shareToken = await createOrRotateShareLink(conversationId, userId);
@@ -26,7 +26,7 @@ export async function POST(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -34,7 +34,7 @@ export async function DELETE(
   }
 
   const userId = session.user.id;
-  const conversationId = params.id;
+  const { id: conversationId } = await params;
 
   try {
     await revokeShareLink(conversationId, userId);
